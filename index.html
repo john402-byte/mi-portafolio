@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Hanser | Portafolio Ciberpunk</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* === VARIABLES CIBERPUNK === */
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-magenta: #ff007f;
+            --neon-yellow: #fcee0a;
+            --bg-dark: #090a0f;
+            --bg-panel: #11131a;
+        }
+
+        /* === ESTILOS GLOBALES === */
+        body {
+            background-color: var(--bg-dark);
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Textos Neón */
+        .text-cyan { color: var(--neon-cyan) !important; text-shadow: 0 0 8px var(--neon-cyan); }
+        .text-magenta { color: var(--neon-magenta) !important; text-shadow: 0 0 8px var(--neon-magenta); }
+        .text-yellow { color: var(--neon-yellow) !important; text-shadow: 0 0 8px var(--neon-yellow); }
+
+        /* === COMPONENTES PERSONALIZADOS === */
+        /* Barra de navegación */
+        .navbar {
+            background: rgba(9, 10, 15, 0.9) !important;
+            border-bottom: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan);
+            backdrop-filter: blur(5px);
+        }
+        .nav-link { color: #fff !important; transition: 0.3s; }
+        .nav-link:hover { color: var(--neon-magenta) !important; text-shadow: 0 0 10px var(--neon-magenta); }
+
+        /* Botones Ciberpunk */
+        .btn-cyber {
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 0;
+            padding: 10px 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            transition: 0.3s;
+            box-shadow: 0 0 10px inset var(--neon-cyan), 0 0 10px var(--neon-cyan);
+        }
+        .btn-cyber:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 20px inset var(--neon-cyan), 0 0 20px var(--neon-cyan);
+        }
+
+        /* Secciones y Paneles */
+        section { padding: 80px 0; border-bottom: 1px dashed #333; }
+        .cyber-panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--neon-magenta);
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.2);
+            transition: 0.3s;
+        }
+        .cyber-panel:hover { box-shadow: 0 0 25px rgba(255, 0, 127, 0.6); transform: translateY(-5px); }
+
+        /* Barras de progreso */
+        .progress { background-color: #222; border-radius: 0; height: 15px; border: 1px solid #444; }
+        .progress-bar { background-color: var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan); }
+
+        /* Formularios */
+        .form-control {
+            background: #111; border: 1px solid var(--neon-cyan); color: #fff; border-radius: 0; font-family: monospace;
+        }
+        .form-control:focus { background: #000; border-color: var(--neon-magenta); color: #fff; box-shadow: 0 0 10px var(--neon-magenta); }
+
+        /* Animación de la terminal (Máquina de escribir) */
+        .typing-effect {
+            border-right: 2px solid var(--neon-cyan);
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3s steps(30, end), blink-caret 0.75s step-end infinite;
+        }
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: var(--neon-cyan); } }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="70">
+
+    <nav id="navbar" class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-cyan fw-bold" href="#">SYS_ADMIN<span class="text-magenta">_JOHN</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#home">/INICIO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">/SOBRE_MÍ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">/SKILLS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">/PROYECTOS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">/CONTACTO</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="min-vh-100 d-flex align-items-center text-center mt-5">
+        <div class="container">
+            <p class="text-yellow mb-1">>_ INICIANDO PROTOCOLO...</p>
+            <h1 class="display-3 fw-bold text-white mb-3">JOHN <span class="text-magenta">HANSER</span></h1>
+            <div class="d-inline-block">
+                <h3 class="text-cyan typing-effect">INGENIERO EN SISTEMAS | DESARROLLADOR WEB</h3>
+            </div>
+            <br>
+            <a href="#projects" class="btn btn-cyber mt-5">VER PROYECTOS_ <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="text-cyan mb-5"><i class="fa-solid fa-user-ninja"></i> /SOBRE_MÍ</h2>
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4">
+                    <div class="cyber-panel">
+                        <p class="lead">Estudiante de Ingeniería en Sistemas en la Universidad O&M, apasionado por el desarrollo de software, la lógica algorítmica y la creación de interfaces interactivas.</p>
+                        <p>Construyo soluciones digitales combinando el poder del backend (C#, .NET MAUI) con la versatilidad del frontend web (JS, HTML, CSS).</p>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center">
+                    <i class="fa-solid fa-user-astronaut text-magenta" style="font-size: 150px; text-shadow: 0 0 20px #ff007f;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="text-magenta mb-5"><i class="fa-solid fa-microchip"></i> /SKILLS_TÉCNICAS</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <h5 class="text-white">C# / .NET MAUI</h5>
+                    <div class="progress"><div class="progress-bar" style="width: 50%;"></div></div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <h5 class="text-white">HTML5 & CSS3</h5>
+                    <div class="progress"><div class="progress-bar" style="width: 90%;"></div></div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <h5 class="text-white">JAVASCRIPT (ES6+)</h5>
+                    <div class="progress"><div class="progress-bar" style="width: 60%;"></div></div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <h5 class="text-white">BOOTSTRAP 5</h5>
+                    <div class="progress"><div class="progress-bar" style="width: 70%;"></div></div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <h5 class="text-white">GIT & GITHUB</h5>
+                    <div class="progress"><div class="progress-bar" style="width: 65%;"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="text-cyan mb-5"><i class="fa-solid fa-folder-open"></i> /PROYECTOS_CLASIFICADOS</h2>
+            <div class="row">
+                
+                <div class="col-md-6 mb-4">
+                    <div class="cyber-panel h-100 d-flex flex-column">
+                        <h3 class="text-magenta">NEON TETRIS OS</h3>
+                        <p class="text-muted">Videojuego web tipo arcade desarrollado en Vanilla JS. Utiliza Canvas HTML5, CSS puro para estética ciberpunk y algoritmos de matrices para colisiones.</p>
+                        <div class="mt-auto">
+                            <a href="https://tetris-web-js.vercel.app" target="_blank" class="btn btn-cyber btn-sm">EJECUTAR <i class="fa-solid fa-play"></i></a>
+                            <a href="https://github.com/john402-byte/tetris-web-js" target="_blank" class="btn btn-outline-light btn-sm ms-2"><i class="fa-brands fa-github"></i> CÓDIGO</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="cyber-panel h-100 d-flex flex-column" style="border-color: var(--neon-cyan);">
+                        <h3 class="text-cyan">CATÁLOGO DE AUTOS</h3>
+                        <p class="text-muted">Plataforma web para un concesionario de automóviles. Diseño responsivo estructurado con Bootstrap 5, galerías interactivas y tarjetas de presentación de vehículos.</p>
+                        <div class="mt-auto">
+                            <a href="https://john402-byte.github.io/proyecto-4/" target="_blank" class="btn btn-cyber btn-sm" style="color: var(--neon-yellow); border-color: var(--neon-yellow);">VER CATÁLOGO <i class="fa-solid fa-car"></i></a>
+                            <a href="#" class="btn btn-outline-light btn-sm ms-2"><i class="fa-brands fa-github"></i> CÓDIGO</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="cyber-panel h-100 d-flex flex-column" style="border-color: var(--neon-yellow);">
+                        <h3 class="text-yellow">REFUGIO CANINO</h3>
+                        <p class="text-muted">Sitio web enfocado en la adopción y cuidado de mascotas. Desarrollado con HTML5 y CSS3, destacando una interfaz amigable, uso de flexbox y diseño centrado en el usuario.</p>
+                        <div class="mt-auto">
+                            <a href="https://john402-byte.github.io/clinica-veterinaria/" target="_blank" class="btn btn-cyber btn-sm" style="color: var(--neon-magenta); border-color: var(--neon-magenta);">VISITAR WEB <i class="fa-solid fa-paw"></i></a>
+                            <a href="#" class="btn btn-outline-light btn-sm ms-2"><i class="fa-brands fa-github"></i> CÓDIGO</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="cyber-panel h-100 d-flex flex-column">
+                        <h3 class="text-magenta">ALGORITMOS .NET MAUI</h3>
+                        <p class="text-muted">Aplicación móvil multiplataforma que resuelve problemas lógicos y matemáticos estructurados (ciclos while, do-while, validación de números primos y pares) usando C#.</p>
+                        <div class="mt-auto">
+                            <a href="#" class="btn btn-outline-light btn-sm"><i class="fa-brands fa-github"></i> VER REPOSITORIO</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container text-center">
+            <h2 class="text-magenta mb-4"><i class="fa-solid fa-satellite-dish"></i> /ESTABLECER_CONEXIÓN</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <form id="contactForm" class="cyber-panel text-start">
+                        <div class="mb-3">
+                            <label class="text-cyan">NOMBRE_USUARIO:</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-cyan">EMAIL_ORIGEN:</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-cyan">MENSAJE_ENCRIPTADO:</label>
+                            <textarea class="form-control" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-cyber w-100">TRANSMITIR DATOS <i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="mt-5">
+                <a href="https://github.com/john402-byte" target="_blank" class="text-cyan fs-2 mx-3 text-decoration-none"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="text-magenta fs-2 mx-3 text-decoration-none"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-4 bg-black text-secondary border-top border-dark">
+        <p class="mb-0">© 2026 JOHN HANSER. SISTEMA OPERATIVO CIBERPUNK V1.0</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            alert('¡TRANSMISIÓN EXITOSA! Mensaje enviado al servidor central de John Hanser.');
+            this.reset(); 
+        });
+    </script>
+</body>
+</html>
